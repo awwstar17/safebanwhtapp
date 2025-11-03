@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe Ban WhatsApp</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',sans-serif;background:#0f0f23;color:#fff;min-height:100vh;padding:20px}.container{max-width:1000px;margin:0 auto}.box{background:#1a1a2e;border:1px solid rgba(255,255,255,0.1);border-radius:15px;padding:25px;margin-bottom:20px}.header{text-align:center;margin-bottom:30px}.logo{font-size:36px;font-weight:bold;color:#00d4ff;margin-bottom:10px}.tagline{color:#a0aec0}.btn{background:#00d4ff;border:none;padding:12px 24px;border-radius:8px;color:#000;font-size:14px;font-weight:600;cursor:pointer;transition:0.3s}.btn:hover{background:#00b8e6}.btn-secondary{background:#2d3748;color:#fff}.btn-secondary:hover{background:#4a5568}.btn-danger{background:#ef4444;color:#fff}.btn-danger:hover{background:#dc2626}.btn-success{background:#10b981;color:#fff}.btn-success:hover{background:#059669}.input-group{margin-bottom:15px}.input-group label{display:block;margin-bottom:8px;color:#a0aec0;font-size:14px}.input-group input,.input-group select{width:100%;padding:10px;background:#2d3748;border:1px solid #4a5568;border-radius:8px;color:#fff;font-size:14px}.input-group input:focus,.input-group select:focus{outline:none;border-color:#00d4ff}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:20px 0}.card{background:#2d3748;padding:15px;border-radius:10px;text-align:center}.card-title{font-size:12px;color:#a0aec0;margin-bottom:8px}.card-value{font-size:22px;font-weight:bold;color:#00d4ff}.table{width:100%;border-collapse:collapse;margin-top:15px}.table th,.table td{padding:10px;text-align:left;border-bottom:1px solid #2d3748}.table th{background:#2d3748;color:#00d4ff;font-weight:600}.badge{display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600}.badge-success{background:#10b98122;color:#10b981}.badge-danger{background:#ef444422;color:#ef4444}.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:999;justify-content:center;align-items:center}.modal.show{display:flex}.modal-content{background:#1a1a2e;padding:25px;border-radius:15px;max-width:450px;width:90%;border:1px solid rgba(255,255,255,0.1)}.code-display{background:#10b98122;border:2px solid #10b981;padding:25px;border-radius:12px;text-align:center;margin:20px 0}.code-text{font-size:42px;font-weight:bold;letter-spacing:6px;color:#10b981;font-family:monospace}.nav-tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}.nav-tab{padding:10px 20px;background:#2d3748;border:none;border-radius:8px;color:#fff;cursor:pointer;font-size:14px}.nav-tab.active{background:#00d4ff;color:#000}.loader{text-align:center;padding:40px;font-size:18px;color:#a0aec0}@media(max-width:768px){.grid{grid-template-columns:1fr}.code-text{font-size:28px;letter-spacing:4px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div id="landingPage" class="page active">
+<div class="box">
+<div class="header">
+<div class="logo">🛡️ Safe Ban WhatsApp</div>
+<p class="tagline">Lindungi Akun WhatsApp dari Banned</p>
+</div>
+<div style="text-align:center;margin:30px 0">
+<p style="color:#a0aec0;margin-bottom:20px">Sistem proteksi keamanan berlapis untuk akun WhatsApp Anda</p>
+<button class="btn" onclick="showPage('loginPage')">🔐 Login</button>
+</div>
+</div>
+</div>
+
+<div id="loginPage" class="page">
+<div class="box" style="max-width:400px;margin:0 auto">
+<div class="header">
+<div class="logo">🔐 Login</div>
+<p class="tagline">Masuk ke Dashboard</p>
+</div>
+<div class="input-group"><label>Username</label><input type="text" id="loginUsername" placeholder="username"></div>
+<div class="input-group"><label>Password</label><input type="password" id="loginPassword" placeholder="password"></div>
+<button class="btn" onclick="login()" style="width:100%">Masuk</button>
+<div style="text-align:center;margin-top:15px"><button class="btn btn-secondary" onclick="showPage('landingPage')">← Kembali</button></div>
+</div>
+</div>
+
+<div id="userDashboard" class="page">
+<div class="box">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:15px">
+<div><h2>👋 Welcome, <span id="currentUsername"></span></h2><p style="color:#a0aec0">Dashboard Proteksi</p></div>
+<button class="btn btn-danger" onclick="logout()">Logout</button>
+</div>
+<div class="box">
+<div style="text-align:center;padding:30px">
+<div style="font-size:80px;margin-bottom:15px">🛡️</div>
+<div style="font-size:24px;font-weight:bold;color:#10b981;margin-bottom:10px">PROTECTION ACTIVE ✅</div>
+<p style="color:#a0aec0">Akun Anda terlindungi</p>
+</div>
+</div>
+<div class="box">
+<h3 style="margin-bottom:15px">📱 Request Protection Code</h3>
+<div class="input-group"><label>Nomor WhatsApp</label><input type="tel" id="userPhone" placeholder="+62 812-3456-7890"></div>
+<div style="margin:15px 0">
+<div style="font-weight:bold">Limit Harian: <span id="userLimit">2/2</span> tersisa</div>
+<div style="font-size:13px;color:#f59e0b;margin-top:5px" id="limitCountdown">Reset dalam: --:--:--</div>
+</div>
+<button class="btn" onclick="requestProtection()" style="width:100%">🛡️ Aktifkan Proteksi</button>
+</div>
+</div>
+</div>
+
+<div id="requestProcess" class="page">
+<div class="box" style="max-width:550px;margin:0 auto">
+<div class="header"><div class="logo">⏱️ Memproses...</div><p class="tagline">Mohon Tunggu</p></div>
+<div class="loader">
+<div style="font-size:60px;margin-bottom:20px">⏳</div>
+<p style="color:#f59e0b">Admin sedang mengambil code...</p>
+<p style="color:#a0aec0;margin-top:10px">Estimasi: 2-5 menit</p>
+</div>
+<button class="btn btn-secondary" onclick="cancelRequest()" style="width:100%;margin-top:20px">❌ Batalkan</button>
+</div>
+</div>
+
+<div id="codeReady" class="page">
+<div class="box" style="max-width:550px;margin:0 auto">
+<div class="header"><div class="logo">✅ Code Ready!</div><p class="tagline">Protection Activated</p></div>
+<div class="code-display">
+<div style="margin-bottom:10px;color:#10b981;font-size:16px">🛡️ PAIRING CODE</div>
+<div class="code-text" id="displayCode">XXXX-XXXX</div>
+<div style="margin-top:15px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<button class="btn" onclick="copyCode()">📋 Copy</button>
+<button class="btn btn-success" onclick="openWhatsApp()">📱 Buka WA</button>
+</div>
+</div>
+<div style="background:#f59e0b22;border:1px solid #f59e0b44;padding:15px;border-radius:10px;margin:15px 0"><p style="color:#f59e0b;text-align:center">⚠️ Code berlaku 5 menit. Gunakan segera!</p></div>
+<button class="btn btn-secondary" onclick="backToDashboard()" style="width:100%">← Dashboard</button>
+</div>
+</div>
+
+<div id="adminDashboard" class="page">
+<div class="box">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:15px">
+<div><h2>🔧 Admin Panel</h2><p style="color:#a0aec0">Kelola Sistem</p></div>
+<button class="btn btn-danger" onclick="logout()">Logout</button>
+</div>
+<div class="nav-tabs">
+<button class="nav-tab active" onclick="showAdminSection('dashboard')">📊 Dashboard</button>
+<button class="nav-tab" onclick="showAdminSection('users')">👥 Users</button>
+<button class="nav-tab" onclick="showAdminSection('requests')">🔔 Requests</button>
+</div>
+<div id="adminSection-dashboard" class="admin-section">
+<div class="grid">
+<div class="card"><div class="card-title">Total Users</div><div class="card-value" id="statTotalUsers">0</div></div>
+<div class="card"><div class="card-title">Protected Today</div><div class="card-value" id="statProtectedToday">0</div></div>
+<div class="card"><div class="card-title">Pending</div><div class="card-value" id="statPendingRequests">0</div></div>
+</div>
+</div>
+<div id="adminSection-users" class="admin-section" style="display:none">
+<div style="display:flex;justify-content:space-between;margin-bottom:15px;flex-wrap:wrap;gap:10px">
+<h3>👥 User Management</h3>
+<button class="btn" onclick="showCreateUserModal()">➕ Create User</button>
+</div>
+<div style="overflow-x:auto">
+<table class="table"><thead><tr><th>Username</th><th>Limit</th><th>Status</th><th>Actions</th></tr></thead><tbody id="userTableBody"><tr><td colspan="4" style="text-align:center;color:#a0aec0">No users</td></tr></tbody></table>
+</div>
+</div>
+<div id="adminSection-requests" class="admin-section" style="display:none">
+<h3 style="margin-bottom:15px">🔔 Pending Requests</h3>
+<div id="requestsList"><p style="color:#a0aec0;text-align:center">No pending requests</p></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div id="createUserModal" class="modal">
+<div class="modal-content">
+<h3 style="margin-bottom:20px">➕ Create User</h3>
+<div class="input-group"><label>Username</label><input type="text" id="newUsername" placeholder="username"></div>
+<div class="input-group"><label>Password</label><input type="text" id="newPassword" placeholder="password"><button class="btn btn-secondary" onclick="generatePassword()" style="margin-top:5px;font-size:12px;padding:8px 15px">🎲 Generate</button></div>
+<div class="input-group"><label>Daily Limit</label><input type="number" id="newDailyLimit" value="2" min="1"></div>
+<div style="display:flex;gap:10px;margin-top:20px">
+<button class="btn" onclick="createUser()" style="flex:1">Create</button>
+<button class="btn btn-secondary" onclick="closeModal('createUserModal')" style="flex:1">Cancel</button>
+</div>
+</div>
+</div>
+
+<div id="sendCodeModal" class="modal">
+<div class="modal-content">
+<h3 style="margin-bottom:20px">📤 Send Code</h3>
+<div style="margin-bottom:15px">
+<p style="color:#a0aec0">User: <strong id="sendCodeUser"></strong></p>
+<p style="color:#a0aec0">Phone: <strong id="sendCodePhone"></strong></p>
+</div>
+<div class="input-group"><label>Pairing Code</label><input type="text" id="pairingCode" placeholder="XXXX-XXXX" maxlength="9"></div>
+<div style="display:flex;gap:10px;margin-top:20px">
+<button class="btn btn-success" onclick="sendCode()" style="flex:1">Send</button>
+<button class="btn btn-secondary" onclick="closeModal('sendCodeModal')" style="flex:1">Cancel</button>
+</div>
+</div>
+</div>
+
+<script>
+const TB='YOUR_BOT_TOKEN_HERE',TC='YOUR_CHAT_ID_HERE';let U=null,R=null;
+function init(){loadData();startCountdown();const s=localStorage.getItem('session');if(s){const d=JSON.parse(s);U=d;showPage(d.role==='user'?'userDashboard':'adminDashboard')}}
+function loadData(){if(!localStorage.getItem('users'))localStorage.setItem('users',JSON.stringify([]));if(!localStorage.getItem('admins')){const a={id:'a_'+Date.now(),username:'owner',password:'admin123',role:'owner',createdAt:new Date().toISOString()};localStorage.setItem('admins',JSON.stringify([a]))}if(!localStorage.getItem('requests'))localStorage.setItem('requests',JSON.stringify([]))}
+function getU(){return JSON.parse(localStorage.getItem('users')||'[]')}
+function saveU(u){localStorage.setItem('users',JSON.stringify(u))}
+function getA(){return JSON.parse(localStorage.getItem('admins')||'[]')}
+function getR(){return JSON.parse(localStorage.getItem('requests')||'[]')}
+function saveR(r){localStorage.setItem('requests',JSON.stringify(r))}
+function login(){const u=document.getElementById('loginUsername').value.trim();const p=document.getElementById('loginPassword').value;if(!u||!p){alert('Masukkan username dan password!');return}const as=getA();const a=as.find(x=>x.username===u&&x.password===p);if(a){U=a;localStorage.setItem('session',JSON.stringify(a));alert('Login berhasil!');showPage('adminDashboard');loadAdminData();return}const us=getU();const user=us.find(x=>x.username===u&&x.password===p);if(user){if(user.status==='suspended'){alert('Akun suspended!');return}U=user;localStorage.setItem('session',JSON.stringify(user));alert('Login berhasil!');showPage('userDashboard');loadUserData();return}alert('Username atau password salah!')}
+function logout(){U=null;localStorage.removeItem('session');alert('Logout berhasil!');showPage('landingPage')}
+function loadUserData(){if(!U||U.role!=='user')return;document.getElementById('currentUsername').textContent=U.username;const us=getU();const user=us.find(x=>x.id===U.id);if(user){U=user;const used=user.usedToday||0;const rem=Math.max(0,user.dailyLimit-used);document.getElementById('userLimit').textContent=rem+'/'+user.dailyLimit}}
+function requestProtection(){const ph=document.getElementById('userPhone').value.trim();if(!ph){alert('Masukkan nomor WhatsApp!');return}const rx=/^(\+62|62|0)[0-9]{9,13}$/;if(!rx.test(ph.replace(/[\s-]/g,''))){alert('Format nomor tidak valid!');return}const us=getU();const user=us.find(x=>x.id===U.id);const used=user.usedToday||0;if(used>=user.dailyLimit){alert('Limit harian habis!');return}const lt=user.lastRequestTime;if(lt){const td=Date.now()-lt;if(td<5*60*1000){const rm=Math.ceil((5*60*1000-td)/60000);alert('Tunggu '+rm+' menit lagi!');return}}const req={id:'r_'+Date.now(),userId:U.id,username:U.username,phone:ph,status:'pending',code:null,createdAt:new Date().toISOString(),completedAt:null};const rs=getR();rs.push(req);saveR(rs);user.usedToday=used+1;user.lastRequestTime=Date.now();saveU(us);U=user;R=req;sendTG(req);showPage('requestProcess');checkForCode()}
+function checkForCode(){if(!R)return;const rs=getR();const req=rs.find(x=>x.id===R.id);if(req&&req.status==='completed'&&req.code){R=req;document.getElementById('displayCode').textContent=req.code;showPage('codeReady');return}if(req&&req.status==='failed'){alert('Request gagal!');showPage('userDashboard');return}setTimeout(checkForCode,3000)}
+function cancelRequest(){if(R){const rs=getR();const i=rs.findIndex(x=>x.id===R.id);if(i!==-1){rs[i].status='cancelled';saveR(rs)}R=null}showPage('userDashboard')}
+function copyCode(){const c=document.getElementById('displayCode').textContent;navigator.clipboard.writeText(c);alert('Code copied!')}
+function openWhatsApp(){window.open('https://wa.me/','_blank')}
+function backToDashboard(){R=null;showPage('userDashboard');loadUserData()}
+function loadAdminData(){if(!U||U.role!=='owner')return;updateAdminStats();loadUserTable();loadRequestsList()}
+function updateAdminStats(){const us=getU();const rs=getR();const td=new Date().toDateString();const tdr=rs.filter(x=>new Date(x.createdAt).toDateString()===td);const pend=rs.filter(x=>x.status==='pending');document.getElementById('statTotalUsers').textContent=us.length;document.getElementById('statProtectedToday').textContent=tdr.filter(x=>x.status==='completed').length;document.getElementById('statPendingRequests').textContent=pend.length}
+function showAdminSection(s){document.querySelectorAll('.admin-section').forEach(x=>x.style.display='none');document.getElementById('adminSection-'+s).style.display='block';document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));event.target.classList.add('active');if(s==='requests')loadRequestsList();else if(s==='users')loadUserTable()}
+function loadUserTable(){const us=getU();const tb=document.getElementById('userTableBody');if(us.length===0){tb.innerHTML='<tr><td colspan="4" style="text-align:center;color:#a0aec0">No users</td></tr>';return}tb.innerHTML=us.map(u=>`<tr><td>${u.username}</td><td>${u.dailyLimit}</td><td><span class="badge ${u.status==='active'?'badge-success':'badge-danger'}">${u.status}</span></td><td><button class="btn btn-secondary" onclick="deleteUser('${u.id}')" style="padding:6px 12px;font-size:12px">Delete</button></td></tr>`).join('')}
+function loadRequestsList(){const rs=getR();const pend=rs.filter(x=>x.status==='pending').reverse();const dv=document.getElementById('requestsList');if(pend.length===0){dv.innerHTML='<p style="color:#a0aec0;text-align:center">No pending requests</p>';return}dv.innerHTML=pend.map(r=>`<div class="box" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:10px"><div><div style="font-weight:bold">👤 ${r.username}</div><div style="color:#a0aec0;font-size:13px;margin-top:5px">📱 ${r.phone}</div><div style="color:#f59e0b;font-size:12px;margin-top:3px">${timeAgo(r.createdAt)}</div></div><div style="display:flex;gap:8px"><button class="btn btn-success" onclick="openSendCodeModal('${r.id}')" style="padding:8px 15px;font-size:13px">Send</button><button class="btn btn-danger" onclick="rejectRequest('${r.id}')" style="padding:8px 15px;font-size:13px">Reject</button></div></div></div>`).join('')}
+function showCreateUserModal(){document.getElementById('createUserModal').classList.add('show')}
+function generatePassword(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';let p='';for(let i=0;i<8;i++)p+=c.charAt(Math.floor(Math.random()*c.length));document.getElementById('newPassword').value=p}
+function createUser(){const u=document.getElementById('newUsername').value.trim();let p=document.getElementById('newPassword').value.trim();const dl=parseInt(document.getElementById('newDailyLimit').value);if(!u){alert('Username required!');return}if(!p){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';p='';for(let i=0;i<8;i++)p+=c.charAt(Math.floor(Math.random()*c.length))}const us=getU();if(us.some(x=>x.username===u)){alert('Username exists!');return}const nu={id:'u_'+Date.now(),username:u,password:p,dailyLimit:dl,usedToday:0,status:'active',createdAt:new Date().toISOString(),lastRequestTime:null};us.push(nu);saveU(us);alert('User created! Password: '+p);closeModal('createUserModal');loadUserTable();updateAdminStats();document.getElementById('newUsername').value='';document.getElementById('newPassword').value='';document.getElementById('newDailyLimit').value='2'}
+function deleteUser(id){if(!confirm('Delete user?'))return;let us=getU();us=us.filter(x=>x.id!==id);saveU(us);alert('User deleted!');loadUserTable();updateAdminStats()}
+function openSendCodeModal(rid){const rs=getR();const req=rs.find(x=>x.id===rid);if(!req)return;document.getElementById('sendCodeUser').textContent=req.username;document.getElementById('sendCodePhone').textContent=req.phone;document.getElementById('sendCodeModal').dataset.requestId=rid;document.getElementById('sendCodeModal').classList.add('show')}
+function sendCode(){const c=document.getElementById('pairingCode').value.trim().toUpperCase();const rid=document.getElementById('sendCodeModal').dataset.requestId;if(!c){alert('Masukkan code!');return}const rx=/^[A-Z0-9]{4}-[A-Z0-9]{4}$/;if(!rx.test(c)){alert('Format code tidak valid! (XXXX-XXXX)');return}const rs=getR();const req=rs.find(x=>x.id===rid);if(!req)return;req.status='completed';req.code=c;req.completedAt=new Date().toISOString();saveR(rs);alert('Code berhasil dikirim!');closeModal('sendCodeModal');document.getElementById('pairingCode').value='';loadRequestsList();updateAdminStats();sendTGCode(req)}
+function rejectRequest(rid){if(!confirm('Reject request?'))return;const rs=getR();const req=rs.find(x=>x.id===rid);if(!req)return;req.status='failed';saveR(rs);alert('Request ditolak!');loadRequestsList();updateAdminStats()}
+function sendTG(r){if(!TB||TB==='YOUR_BOT_TOKEN_HERE')return;const m=`🔔 NEW REQUEST\n\n👤 User: ${r.username}\n📱 Phone: ${r.phone}\n🆔 ID: ${r.id}\n⏰ Time: ${new Date(r.createdAt).toLocaleString('id-ID')}\n\n⚠️ Ambil code dari terimawa.com`;fetch(`https://api.telegram.org/bot${TB}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TC,text:m})}).catch(e=>console.log(e))}
+function sendTGCode(r){if(!TB||TB==='YOUR_BOT_TOKEN_HERE')return;const m=`✅ CODE SENT\n\n👤 User: ${r.username}\n📱 Phone: ${r.phone}\n🔐 Code: ${r.code}\n⏰ Sent: ${new Date(r.completedAt).toLocaleString('id-ID')}`;fetch(`https://api.telegram.org/bot${TB}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TC,text:m})}).catch(e=>console.log(e))}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');if(p==='userDashboard')loadUserData();else if(p==='adminDashboard')loadAdminData()}
+function closeModal(m){document.getElementById(m).classList.remove('show')}
+function timeAgo(d){const n=Date.now();const t=new Date(d).getTime();const df=n-t;const m=Math.floor(df/60000);if(m<1)return'Baru saja';if(m<60)return m+' menit lalu';const h=Math.floor(df/3600000);if(h<24)return h+' jam lalu';return new Date(d).toLocaleDateString('id-ID')}
+function startCountdown(){setInterval(()=>{const now=new Date();const tom=new Date(now);tom.setDate(tom.getDate()+1);tom.setHours(0,0,0,0);const df=tom-now;const h=Math.floor(df/3600000);const m=Math.floor((df%3600000)/60000);const s=Math.floor((df%60000)/1000);const el=document.getElementById('limitCountdown');if(el)el.textContent=`⏰ Reset dalam: ${h}j ${m}m ${s}s`},1000)}
+function checkDailyReset(){const lr=localStorage.getItem('lastReset');const td=new Date().toDateString();if(lr!==td){const us=getU();us.forEach(u=>u.usedToday=0);saveU(us);localStorage.setItem('lastReset',td)}}
+window.addEventListener('load',()=>{init();checkDailyReset();setInterval(checkDailyReset,60000)});
+window.addEventListener('click',e=>{if(e.target.classList.contains('modal'))e.target.classList.remove('show')});
+</script>
+</body>
+</html>
